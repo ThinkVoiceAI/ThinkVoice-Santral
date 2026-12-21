@@ -2,12 +2,12 @@
 
 By default the dataset is downloaded from the Hugging Face Hub as plain files (no audio decoding dependencies).
 Set DATA_DIR to use a local copy instead (a folder that contains data/test/metadata.jsonl and data/test/audio/).
-Settings and keys are read from the environment or from a .env file next to this script (see .env.example).
+Settings and keys are read from the environment or from a .env file in the repository root (see .env.example).
 """
 import json
 import os
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repository root
 SPLIT_DIR = os.path.join("data", "test")
 
 

@@ -22,8 +22,8 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-import providers
-from data import load_env, load_segments
+from santral import providers
+from santral.data import load_env, load_segments
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(ROOT, "results")

@@ -22,7 +22,7 @@ Public API
     align(ref_tokens, hyp_tokens)         -> (substitutions, deletions, insertions)
     corpus_wer(references, hypotheses)    -> corpus-level WER, CER and error counts
 
-Run `python normalization.py` to check the built-in examples.
+Run `python santral/normalization.py` to check the built-in examples.
 """
 import itertools
 import re

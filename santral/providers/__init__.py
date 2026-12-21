@@ -20,4 +20,4 @@ SYSTEMS = ["deepgram", "soniox", "elevenlabs", "openai", "gemini", "assemblyai",
 def get(name):
     if name not in SYSTEMS:
         raise ValueError(f"unknown system '{name}'; choose from: {', '.join(SYSTEMS)}")
-    return importlib.import_module(f"providers.{name}")
+    return importlib.import_module(f"santral.providers.{name}")

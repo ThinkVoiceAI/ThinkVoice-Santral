@@ -32,12 +32,13 @@ condition, domain, scenario and content tag are in `results/tables/`.
 ## Repository layout
 
 ```
-data.py            downloads the dataset from the Hugging Face Hub (or reads DATA_DIR) and lists the segments
-transcribe.py      runs ASR systems on the dataset and stores their transcripts in results/<system>/
-evaluate.py        scores results/ and writes tables to results/tables/
-normalization.py   Turkish text normalization and WER (see NORMALIZATION.md)
-providers/         one file per ASR system: model, request parameters and a transcribe() function
-results/           transcripts and run information of every evaluated system
+transcribe.py              runs ASR systems on the dataset and stores their transcripts in results/<system>/
+evaluate.py                scores results/ and writes tables to results/tables/
+santral/
+  data.py                  downloads the dataset from the Hugging Face Hub (or reads DATA_DIR) and lists the segments
+  normalization.py         Turkish text normalization and WER
+  providers/               one file per ASR system: model, request parameters and a transcribe() function
+results/                   transcripts and run information of every evaluated system
 ```
 
 ## Running a system yourself
@@ -55,13 +56,13 @@ Commercial APIs change over time, so a new run may not give exactly the same tra
 
 All systems are run under the same conditions: language fixed to Turkish, no custom vocabulary and no prompts.
 The APIs receive the 8 kHz WAV files as they are; Whisper needs 16 kHz input, so the audio is resampled for it
-(see `providers/whisper.py`).
+(see `santral/providers/whisper.py`).
 
 ## Adding a system
 
-Create `providers/<name>.py` with `NAME`, `MODEL`, `PARAMS`, `WORKERS`, `ENV` and a `transcribe(audio_path) -> str`
+Create `santral/providers/<name>.py` with `NAME`, `MODEL`, `PARAMS`, `WORKERS`, `ENV` and a `transcribe(audio_path) -> str`
 function (or `transcribe_batch(audio_paths) -> list[str]` for local models), and add the name to
-`providers/__init__.py`.
+`santral/providers/__init__.py`.
 
 ## Citation
 

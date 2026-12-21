@@ -4,7 +4,7 @@
     python evaluate.py deepgram soniox
 
 Writes results/tables/wer_<grouping>.csv (overall, condition, domain, scenario, tags) and prints the overall table.
-WER is corpus-level after normalization (normalization.py). 95% confidence intervals come from a call-level
+WER is corpus-level after normalization (santral/normalization.py). 95% confidence intervals come from a call-level
 bootstrap (calls are resampled with replacement). A segment without a hypothesis is scored as an empty
 transcript (all reference words deleted); the 'missing' column counts these.
 """
@@ -15,8 +15,8 @@ import os
 
 import numpy as np
 
-from data import load_segments
-from normalization import align, normalize_pair
+from santral.data import load_segments
+from santral.normalization import align, normalize_pair
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(ROOT, "results")
@@ -105,7 +105,7 @@ def main():
                     rows.append({"system": system, "group": group, **summarize(counts[mask], calls[mask]),
                                  **({"missing": missing} if name == "overall" else {})})
         with open(os.path.join(TABLES, f"wer_{name}.csv"), "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
         if name == "overall":
