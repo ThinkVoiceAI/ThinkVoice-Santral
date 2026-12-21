@@ -15,7 +15,7 @@ python evaluate.py
 
 ## Results
 
-WER and CER (%) after text normalization (see [NORMALIZATION.md](NORMALIZATION.md)). The full tables by
+WER and CER (%) after text normalization. The full tables by
 condition, domain, scenario and content tag are in `results/tables/`.
 
 | Provider | Model | WER | CER | WER standard | WER challenging |
