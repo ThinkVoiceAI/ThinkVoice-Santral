@@ -1,0 +1,46 @@
+{
+  "system": "whisper",
+  "model": "openai/whisper-large-v3",
+  "params": {
+    "library": "transformers",
+    "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+    "dtype": "float16",
+    "attn_implementation": "sdpa",
+    "resampling": "ffmpeg, 8 kHz -> 16 kHz mono s16le",
+    "generate": {
+      "language": "tr",
+      "task": "transcribe",
+      "num_beams": 5,
+      "temperature": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "compression_ratio_threshold": 1.35,
+      "logprob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "condition_on_prev_tokens": true
+    },
+    "seed": 0,
+    "batching": "none: each segment is decoded on its own, seed reset per segment",
+    "short_form": "segments <= 30 s, no timestamps",
+    "long_form": "segments > 30 s, sequential long-form decoding (timestamps removed from text)",
+    "device": "NVIDIA A100-SXM4-80GB"
+  },
+  "last_run_utc": "2026-12-17T13:36:28+00:00",
+  "segments_transcribed": 1759,
+  "segments_failed": 0,
+  "python": "3.13.18",
+  "packages": {
+    "requests": "2.34.2",
+    "huggingface_hub": "2.8.0",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "openai": "2.54.0",
+    "google-genai": "2.34.0"
+  },
+  "first_run_utc": "2026-12-17T13:36:28+00:00"
+}

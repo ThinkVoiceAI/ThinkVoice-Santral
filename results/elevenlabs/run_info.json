@@ -1,0 +1,22 @@
+{
+  "system": "elevenlabs",
+  "model": "scribe_v3",
+  "params": {
+    "model_id": "scribe_v3",
+    "language_code": "tr",
+    "tag_audio_events": false,
+    "diarize": false,
+    "no_verbatim": false,
+    "use_multi_channel": false
+  },
+  "last_run_utc": "2026-12-16T19:44:32+00:00",
+  "segments_transcribed": 1759,
+  "segments_failed": 0,
+  "python": "3.12.7",
+  "packages": {
+    "requests": "2.32.3",
+    "huggingface_hub": "2.4.0",
+    "torch": "2.7.1"
+  },
+  "first_run_utc": "2026-12-16T19:44:32+00:00"
+}

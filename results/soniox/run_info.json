@@ -1,0 +1,23 @@
+{
+  "system": "soniox",
+  "model": "stt-async-v6",
+  "params": {
+    "model": "stt-async-v6",
+    "language_hints": [
+      "tr"
+    ],
+    "language_hints_strict": true,
+    "enable_speaker_diarization": false,
+    "enable_language_identification": false
+  },
+  "last_run_utc": "2026-12-16T20:00:01+00:00",
+  "segments_transcribed": 1759,
+  "segments_failed": 0,
+  "python": "3.12.7",
+  "packages": {
+    "requests": "2.32.3",
+    "huggingface_hub": "2.4.0",
+    "torch": "2.7.1"
+  },
+  "first_run_utc": "2026-12-16T19:59:35+00:00"
+}

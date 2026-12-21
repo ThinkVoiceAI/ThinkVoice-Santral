@@ -1,0 +1,10 @@
+# core: scoring and API providers
+numpy
+requests==2.32.3
+huggingface_hub
+# provider SDKs are listed here when a provider needs one (pin the version used for the paper)
+# the API providers call the REST endpoints with requests; no provider SDK is needed
+
+# local models (GPU), optional
+# torch
+# transformers==5.27.1   # whisper (torch: the version recorded in results/whisper/run_info.json)

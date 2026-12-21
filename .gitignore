@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+results/*/errors.jsonl
+TURKISH_CALL_CENTER_ASR_BENCHMARK.pdf
