@@ -5,6 +5,8 @@ Evaluation code for **ThinkVoice-Santral**, a Turkish call center ASR evaluation
 8 customer service scenarios in 4 domains, 1,759 customer segments from 104 telephone calls (2.45 h, 8 kHz),
 recorded under a standard and a challenging condition.
 
+Paper: [arXiv:2612.36347](https://arxiv.org/abs/2612.36347)
+
 The transcripts of every evaluated system are in `results/`, so the reported numbers can be reproduced
 without any API key:
 

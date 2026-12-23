@@ -10,7 +10,7 @@ authors:
     given-names: "Bilal Emir"
   - family-names: "Yavuz"
     given-names: "Mert Sefa"
-  - family-names: "Çufalcu"
+  - family-names: "Çufalcı"
     given-names: "Nur Hazal"
   - family-names: "Hadimlioğlu"
     given-names: "Büşra"
@@ -21,16 +21,17 @@ preferred-citation:
   title: "ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Set"
   journal: "arXiv preprint"
   year: 2026
-  # add once the paper is on arXiv:
-  # identifiers:
-  #   - type: other
-  #     value: "arXiv:XXXX.XXXXX"
+  url: "https://arxiv.org/abs/2612.36347"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.36347"
+      description: "arXiv preprint"
   authors:
     - family-names: "Uçar"
       given-names: "Bilal Emir"
     - family-names: "Yavuz"
       given-names: "Mert Sefa"
-    - family-names: "Çufalcu"
+    - family-names: "Çufalcı"
       given-names: "Nur Hazal"
     - family-names: "Hadimlioğlu"
       given-names: "Büşra"
