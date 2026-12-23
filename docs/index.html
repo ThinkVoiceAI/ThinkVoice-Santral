@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Dataset</title>
+<meta name="description" content="Open Turkish call center ASR evaluation dataset: 1,759 customer segments from 104 telephone calls at 8 kHz. Benchmark your speech recognition model against eight published systems.">
+<meta property="og:title" content="ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Dataset">
+<meta property="og:description" content="1,759 customer segments, 104 phone calls, 8 kHz. Measure your ASR model's WER on real Turkish call center speech.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1239d9">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1239d9;--brand-dark:#0c27a3;--brand-50:#eef1fd;--brand-100:#dde4fb;
+  --ink:#0d1222;--ink-2:#3b4357;--ink-3:#6a7287;--line:#e3e6ed;--line-2:#eef0f4;
+  --paper:#ffffff;--paper-2:#f7f8fa;
+  --std:#1239d9;--chal:#e8590c;--ins:#00a383;
+  --sub-bg:#fde7da;--sub-ink:#9a3412;--del-ink:#8b93a7;--ins-bg:#d9f4ec;--ins-ink:#065f46;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --wrap:1120px;--r:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html[lang=tr] .en,html[lang=en] .tr{display:none!important}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:clamp(26px,3.2vw,34px)}
+h3{font-size:18px}
+code,pre,.mono{font-family:var(--mono)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{width:min(var(--wrap),calc(100% - 40px));margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.icon{width:16px;height:16px;flex:none;fill:currentColor}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none!important;flex:none}
+.brand img{height:30px;width:auto;display:block}
+.brand span{font:500 13px var(--mono);color:var(--ink-3);padding-left:12px;border-left:1px solid var(--line)}
+.navlinks{display:flex;gap:22px;font-size:14px;font-weight:500;margin-right:auto}
+.navlinks a{color:var(--ink-2)}
+.navlinks a:hover{color:var(--brand);text-decoration:none}
+.nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+.iconlink{display:grid;place-items:center;width:34px;height:34px;border-radius:var(--r);color:var(--ink-2)}
+.iconlink:hover{background:var(--paper-2);color:var(--ink)}
+.iconlink .icon{width:18px;height:18px}
+.lang{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-left:6px}
+.lang button{border:0;background:#fff;padding:5px 9px;font:500 12px var(--mono);color:var(--ink-3)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:var(--r);border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500;font-size:15px;line-height:1.2;text-decoration:none!important;transition:border-color .15s,background .15s}
+.btn:hover{border-color:#c5cad6;background:var(--paper-2)}
+.btn .icon{width:18px;height:18px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn .arxiv{fill:#b31b1b}
+
+/* hero */
+.hero{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:56px;align-items:start}
+.eyebrow{font:500 13px var(--mono);color:var(--ink-3);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.eyebrow b{color:var(--brand);font-weight:500}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.035em;line-height:1.04}
+.hero .sub{font-size:clamp(18px,2vw,22px);color:var(--ink-2);margin-top:10px;font-weight:400;letter-spacing:-.01em}
+.hero .lede{font-size:17px;color:var(--ink-2);margin-top:22px;max-width:600px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sheet{border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.sheet-h{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.sheet dl{margin:0;padding:6px 18px 10px;display:grid;grid-template-columns:auto 1fr;column-gap:0}
+.sheet dt,.sheet dd{padding:7px 0;border-bottom:1px solid var(--line-2);margin:0}
+.sheet dt{color:var(--ink-3)}
+.sheet dd{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink);padding-left:16px}
+.sheet dl>:nth-last-child(-n+2){border-bottom:0}
+.best{margin:0 10px 10px;padding:14px 14px;background:var(--brand-50);border-radius:6px;display:flex;gap:14px;align-items:center}
+.best strong{font:600 28px/1 var(--mono);color:var(--brand);letter-spacing:-.02em;flex:none}
+.best p{font-size:13px;color:var(--ink-2);line-height:1.45}
+.best a{font-weight:600}
+
+/* stats strip */
+.strip{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
+.strip div{padding:20px 0 20px 20px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip strong{display:block;font:600 26px/1.1 var(--mono);letter-spacing:-.02em}
+.strip span{font-size:13px;color:var(--ink-3)}
+
+/* sections */
+.section{padding:80px 0;border-bottom:1px solid var(--line)}
+.section.alt{background:var(--paper-2)}
+.shead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;margin-bottom:36px}
+.snum{font:500 13px var(--mono);color:var(--ink-3);padding-top:8px}
+.snum b{color:var(--brand);font-weight:500}
+.shead p{color:var(--ink-2);margin-top:12px;max-width:720px;font-size:16.5px}
+.note{font-size:13px;color:var(--ink-3);margin-top:14px;line-height:1.55}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-h h3{font-size:16px}
+.card-h .hint{font-size:13px;color:var(--ink-3);font-weight:400;margin-top:2px}
+.card-b{padding:20px}
+.seg{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:2px}
+.seg button{border:0;background:transparent;padding:5px 11px;border-radius:4px;font-size:13px;font-weight:500;color:var(--ink-3)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i.ld{border-radius:50%}
+
+/* samples */
+.samples{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.stabs{display:flex;flex-direction:column;gap:8px}
+.stab{text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:12px 14px;display:grid;gap:4px;transition:border-color .15s}
+.stab:hover{border-color:#c5cad6}
+.stab[aria-selected=true]{border-color:var(--brand);background:var(--brand-50)}
+.stab b{font-size:14.5px;font-weight:600;line-height:1.3}
+.stab span{font:12px var(--mono);color:var(--ink-3)}
+.player{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center}
+.play:hover{background:var(--brand-dark)}
+.play svg{width:18px;height:18px;fill:currentColor}
+.wave{height:56px;display:flex;align-items:center;gap:2px;cursor:pointer;touch-action:none}
+.wave i{flex:1;min-width:1px;background:#c9d0e0;border-radius:1px}
+.wave i.on{background:var(--brand)}
+.ptime{font:12px var(--mono);color:var(--ink-3);min-width:76px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{font:12px/1 var(--mono);padding:5px 8px;border-radius:4px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-2)}
+.chip.c{background:#fdeee6;border-color:#f8d3bf;color:#9a3412}
+.notice{margin-top:16px;font-size:14.5px;color:var(--ink-2)}
+.ref{margin-top:18px;border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--paper-2)}
+.ref label,.hyps-h{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3)}
+.ref p{font-size:16.5px;margin-top:6px;line-height:1.5}
+.hyps-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 4px}
+.hyps-h .legend{text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:12.5px}
+.hyp{display:grid;grid-template-columns:150px 64px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
+.hyp:last-child{border-bottom:0}
+.hyp .sys{font-size:14px;font-weight:600;line-height:1.3}
+.hyp .sys small{display:block;font:11.5px var(--mono);color:var(--ink-3);font-weight:400}
+.hyp .w{font:600 13px var(--mono);text-align:right}
+.hyp .w.zero{color:#047857}
+.hyp .t{font-size:15px;line-height:1.75;overflow-wrap:anywhere}
+.tk-s{background:var(--sub-bg);color:var(--sub-ink);border-bottom:2px solid #f08a4b;padding:0 2px;border-radius:2px;cursor:help}
+.tk-d{color:var(--del-ink);text-decoration:line-through;text-decoration-color:#d9483b;text-decoration-thickness:1.5px}
+.tk-i{background:var(--ins-bg);color:var(--ins-ink);padding:0 2px;border-radius:2px;border-bottom:2px dashed #34b48f}
+.lg-s{background:var(--sub-bg);border-bottom:2px solid #f08a4b}
+.lg-d{background:#fff;border:1px solid #d9483b;position:relative}
+.lg-i{background:var(--ins-bg);border-bottom:2px dashed #34b48f}
+
+/* dataset */
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:20px}
+.feat div{padding:22px}
+.feat div+div{border-left:1px solid var(--line)}
+.feat h3{font-size:16px;margin-bottom:8px}
+.feat p{font-size:14.5px;color:var(--ink-2)}
+.domain-h{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin:14px 0 4px}
+.domain-h:first-child{margin-top:0}
+.hrow{display:grid;grid-template-columns:170px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:4px 0;font-size:14px}
+.hrow .lab{color:var(--ink-2);line-height:1.25}
+.track{position:relative;height:16px}
+.bar{position:absolute;top:0;height:100%;border-radius:0 3px 3px 0}
+.hrow .v{font:12.5px var(--mono);text-align:right;color:var(--ink-2)}
+.hist{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid #c9d0e0;position:relative}
+.hist i{flex:1;background:var(--brand);border-radius:3px 3px 0 0;min-height:1px}
+.hist i:hover{background:var(--brand-dark)}
+.hist-x{display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--ink-3);margin-top:6px}
+.median{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--ink-2)}
+.median span{position:absolute;top:-2px;left:6px;font:11.5px var(--mono);color:var(--ink-2);white-space:nowrap}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.tag{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.tag code{font-size:12px;color:var(--brand)}
+.tag strong{display:block;font:600 22px var(--mono);margin-top:2px}
+.tag span{font-size:12.5px;color:var(--ink-3)}
+
+/* charts */
+.chart{position:relative}
+.crow{display:grid;grid-template-columns:190px minmax(0,1fr) 58px;gap:14px;align-items:center;min-height:40px;border-bottom:1px solid var(--line-2)}
+.crow:last-of-type{border-bottom:0}
+.crow .lab{font-size:14px;font-weight:600;line-height:1.25}
+.crow .lab small{display:block;font:11.5px var(--mono);color:var(--ink-3);font-weight:400}
+.crow .v{font:600 13px var(--mono);text-align:right}
+.plot{position:relative;height:40px}
+.grid-l{position:absolute;top:0;bottom:0;border-left:1px solid var(--line-2)}
+.whisk{position:absolute;top:50%;height:2px;margin-top:-1px;background:#9aa6c9}
+.whisk:before,.whisk:after{content:"";position:absolute;top:-4px;height:10px;border-left:2px solid #9aa6c9}
+.whisk:before{left:0}.whisk:after{right:0}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px #fff}
+.dot.chal{background:var(--chal)}
+.cbar{position:absolute;top:12px;height:16px;background:var(--brand);border-radius:0 3px 3px 0}
+.link{position:absolute;top:50%;height:2px;margin-top:-1px;background:#c9d0e0}
+.axis{display:grid;grid-template-columns:190px minmax(0,1fr) 58px;gap:14px;margin-top:4px}
+.axis .ticks{position:relative;height:18px;font:11.5px var(--mono);color:var(--ink-3)}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.axis .ttl{grid-column:2;font-size:12px;color:var(--ink-3);text-align:center}
+.stack{position:absolute;top:12px;height:16px;display:flex;gap:2px}
+.stack i{height:100%}
+.stack i:last-child{border-radius:0 3px 3px 0}
+.hm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.hm{border-collapse:separate;border-spacing:2px;width:100%;min-width:720px;font-size:13px}
+.hm th{font-weight:500;color:var(--ink-3);font-size:12px;text-align:center;padding:4px 4px 8px;vertical-align:bottom;line-height:1.3}
+.hm th small{display:block;font:11px var(--mono);color:#9aa1b2}
+.hm th.dom{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);border-bottom:1px solid var(--line);padding-bottom:4px}
+.hm td{text-align:center;font:500 13px var(--mono);padding:9px 4px;border-radius:3px}
+.hm td.s{text-align:left;font:600 13.5px var(--sans);color:var(--ink);padding-right:12px;white-space:nowrap;position:sticky;left:0;background:#fff}
+.scale{display:flex;align-items:center;gap:8px;font:11.5px var(--mono);color:var(--ink-3)}
+.scale i{display:block;width:140px;height:10px;border-radius:2px}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.insight{border-top:1px solid var(--line);padding-top:14px}
+.insight b{font:600 24px var(--mono);letter-spacing:-.02em;display:block}
+.insight p{font-size:14px;color:var(--ink-2);margin-top:4px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+details.table{margin-top:20px}
+details.table summary{cursor:pointer;font-weight:500;font-size:14px;color:var(--brand);padding:6px 0}
+.tbl{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tbl table{border-collapse:collapse;width:100%;min-width:820px;font-size:13.5px}
+.tbl th,.tbl td{padding:9px 14px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+.tbl th{font-weight:500;color:var(--ink-3);font-size:12px;background:var(--paper-2)}
+.tbl td{font-family:var(--mono);font-size:13px}
+.tbl th:first-child,.tbl td:first-child,.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}
+.tbl td:first-child{font-family:var(--sans);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+
+/* evaluate */
+.eval{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:start}
+.steps{counter-reset:s;display:grid;gap:18px;margin-top:4px}
+.step{display:grid;grid-template-columns:30px 1fr;gap:12px}
+.step:before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 13px var(--mono);color:var(--brand);background:#fff}
+.step h3{font-size:16px;margin-top:4px}
+.step p{font-size:14.5px;color:var(--ink-2);margin-top:4px}
+.term{background:#0d1222;border-radius:8px;overflow:hidden;color:#e7eaf3}
+.term-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 10px;border-bottom:1px solid #262d42;flex-wrap:wrap}
+.term-h .seg{background:#161c2e;border-color:#262d42}
+.term-h .seg button{color:#9aa3bd}
+.term-h .seg button[aria-pressed=true]{background:#2a3350;color:#fff;box-shadow:none}
+.copy{border:1px solid #39415a;background:transparent;color:#c9d0e4;border-radius:4px;padding:5px 10px;font:12px var(--mono)}
+.copy:hover{background:#1d2438}
+.term pre{margin:0;padding:18px 20px;font-size:13px;line-height:1.75;overflow-x:auto;min-height:250px;color:#dfe5f5}
+.term pre .c{color:#7d879f}
+.term pre .k{color:#8fb0ff}
+.term pre .s{color:#9fe0b6}
+.term .tn{padding:12px 20px;border-top:1px solid #262d42;font-size:13px;color:#a8b0c6}
+.term .tn code{color:#dfe5f5}
+.proto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.proto ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+.proto li{margin:6px 0}
+.norm{width:100%;border-collapse:collapse;font-size:13px}
+.norm td{padding:8px 6px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.norm td:last-child{font:600 13px var(--mono);text-align:right;white-space:nowrap}
+.norm tr:last-child td{border-bottom:0}
+.norm .r{color:var(--ink-2)}
+.norm .h{font-family:var(--mono);font-size:12.5px}
+.cta{margin-top:20px;background:var(--ink);color:#fff;border-radius:8px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h3{font-size:20px}
+.cta p{color:#b7bfd4;font-size:14.5px;margin-top:6px;max-width:640px}
+.cta .btn{background:#fff;border-color:#fff}
+.cta .btn:hover{background:#e9ecf5}
+
+/* paper */
+.paper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.paper h3{font-size:20px;line-height:1.3}
+.paper .authors{color:var(--ink-2);margin-top:10px;font-size:15px}
+.paper .lic{font-size:13px;color:var(--ink-3);margin-top:16px}
+.bib{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.bib header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--ink-3)}
+.bib .copy{color:var(--brand);border-color:var(--line)}
+.bib .copy:hover{background:var(--brand-50)}
+.bib pre{margin:0;padding:16px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
+
+footer{padding:28px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+footer img{height:30px;display:block}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a{color:var(--ink-2)}
+
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:5px;max-width:280px;opacity:0;transition:opacity .1s;white-space:pre-line}
+#tip.on{opacity:1}
+
+@media (max-width:980px){
+  .navlinks{display:none}
+  .hero-grid,.eval,.paper,.grid2{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:36px}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .strip div:nth-child(4){border-left:0;padding-left:0}
+  .strip div:nth-child(-n+3){border-bottom:1px solid var(--line)}
+  .shead{grid-template-columns:minmax(0,1fr);gap:6px}
+  .samples{grid-template-columns:minmax(0,1fr)}
+  .stabs{flex-direction:row;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+  .stab{min-width:230px;scroll-snap-align:start}
+  .cgrid,.proto{grid-template-columns:minmax(0,1fr)}
+  .insights{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .brand span{display:none}
+  .brand img{height:26px}
+  .nav{height:64px}
+  .nav{gap:10px}
+  .iconlink{width:32px}
+  .hero{padding:40px 0 40px}
+  .section{padding:56px 0}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .strip div{padding:16px 0 16px 16px}
+  .strip div:nth-child(odd){border-left:0;padding-left:0}
+  .strip div:nth-child(4){border-left:1px solid var(--line);padding-left:16px}
+  .strip div:nth-child(-n+4){border-bottom:1px solid var(--line)}
+  .strip strong{font-size:22px}
+  .feat{grid-template-columns:minmax(0,1fr)}
+  .feat div+div{border-left:0;border-top:1px solid var(--line)}
+  .card-b{padding:16px}
+  .card-h{padding:14px 16px}
+  .hyp{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .hyp .t{grid-column:1/-1}
+  .crow,.axis{grid-template-columns:104px minmax(0,1fr) 46px;gap:8px}
+  .crow .lab{font-size:13px}
+  .crow .lab small{font-size:10.5px}
+  .hrow{grid-template-columns:112px minmax(0,1fr) 38px;gap:8px;font-size:13px}
+  .tags{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .tag{padding:10px}
+  .tag code{font-size:10.5px}
+  .tag strong{font-size:19px}
+  .actions .btn{flex:1 1 auto;justify-content:center}
+  .best{flex-direction:column;align-items:flex-start;gap:6px}
+  .cta{padding:22px}
+  .term pre{font-size:12px;padding:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-hf" viewBox="0 0 24 24"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></symbol>
+  <symbol id="i-ax" viewBox="0 0 24 24"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="ThinkVoice-Santral"><img src="assets/thinkvoice-logo.svg" alt="ThinkVoice" width="151" height="30"><span>Santral</span></a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#samples"><span class="en">Samples</span><span class="tr">Örnekler</span></a>
+      <a href="#dataset"><span class="en">Dataset</span><span class="tr">Veri seti</span></a>
+      <a href="#results"><span class="en">Results</span><span class="tr">Sonuçlar</span></a>
+      <a href="#evaluate"><span class="en">Evaluate your model</span><span class="tr">Modelinizi ölçün</span></a>
+      <a href="#paper"><span class="en">Paper</span><span class="tr">Makale</span></a>
+    </nav>
+    <div class="nav-right">
+      <a class="iconlink" href="https://huggingface.co/datasets/ThinkVoiceAI/ThinkVoice-Santral" target="_blank" rel="noopener" title="Hugging Face"><svg class="icon"><use href="#i-hf"/></svg><span class="sr">Hugging Face</span></a>
+      <a class="iconlink" href="https://github.com/ThinkVoiceAI/ThinkVoice-Santral" target="_blank" rel="noopener" title="GitHub"><svg class="icon"><use href="#i-gh"/></svg><span class="sr">GitHub</span></a>
+      <a class="iconlink" href="https://arxiv.org/abs/2612.36347" target="_blank" rel="noopener" title="arXiv"><svg class="icon"><use href="#i-ax"/></svg><span class="sr">arXiv</span></a>
+      <div class="lang" role="group" aria-label="Language"><button data-lang="tr" aria-pressed="false">TR</button><button data-lang="en" aria-pressed="true">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><b class="en">Open ASR evaluation dataset</b><b class="tr">Açık ASR değerlendirme veri seti</b><span class="en">Turkish · telephone speech · 8 kHz</span><span class="tr">Türkçe · telefon konuşması · 8 kHz</span></div>
+      <h1>ThinkVoice-Santral</h1>
+      <p class="sub"><span class="en">A Turkish Call Center ASR Evaluation Dataset</span><span class="tr">Türkçe Çağrı Merkezi ASR Değerlendirme Veri Seti</span></p>
+      <p class="lede en">1,759 customer segments from 104 customer service calls, recorded over real phone lines. Speakers called voice agents from their own phones and read out card numbers, spelled their names and dictated email addresses, sometimes while out on the street. Score your model on the same audio, with the same normalization, as eight published systems.</p>
+      <p class="lede tr">Gerçek telefon hatları üzerinden kaydedilmiş 104 müşteri hizmetleri görüşmesinden 1.759 müşteri segmenti. Konuşmacılar sesli asistanları kendi telefonlarından aradı; kart numarası okudu, adını harf harf kodladı, e-posta adresi dikte etti, kimi zaman sokakta, yolda. Modelinizi sekiz yayınlanmış sistemle aynı ses ve aynı normalizasyon ile ölçün.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://huggingface.co/datasets/ThinkVoiceAI/ThinkVoice-Santral" target="_blank" rel="noopener"><svg class="icon"><use href="#i-hf"/></svg><span class="en">Dataset</span><span class="tr">Veri seti</span></a>
+        <a class="btn" href="https://github.com/ThinkVoiceAI/ThinkVoice-Santral" target="_blank" rel="noopener"><svg class="icon"><use href="#i-gh"/></svg><span class="en">Evaluation code</span><span class="tr">Değerlendirme kodu</span></a>
+        <a class="btn" href="https://arxiv.org/pdf/2612.36347" target="_blank" rel="noopener"><svg class="icon arxiv"><use href="#i-ax"/></svg><span class="en">Paper</span><span class="tr">Makale</span></a>
+      </div>
+    </div>
+    <aside class="sheet" aria-label="Dataset card">
+      <div class="sheet-h"><span class="en">Dataset card</span><span class="tr">Veri seti kartı</span><span lang="en">split: test</span></div>
+      <dl>
+        <dt class="en">Audio</dt><dt class="tr">Ses</dt><dd>WAV · 8 kHz · 16-bit · mono</dd>
+        <dt class="en">Segments / calls</dt><dt class="tr">Segment / görüşme</dt><dd><span class="en">1,759 / 104</span><span class="tr">1.759 / 104</span></dd>
+        <dt class="en">Customer speech</dt><dt class="tr">Müşteri konuşması</dt><dd><span class="en">2.45 h</span><span class="tr">2,45 sa</span></dd>
+        <dt class="en">Speakers</dt><dt class="tr">Konuşmacı</dt><dd><span class="en">10 native Turkish</span><span class="tr">10, anadili Türkçe</span></dd>
+        <dt class="en">Domains / scenarios</dt><dt class="tr">Alan / senaryo</dt><dd>4 / 8</dd>
+        <dt class="en">Conditions</dt><dt class="tr">Koşul</dt><dd><span class="en">standard · challenging</span><span class="tr">standart · zorlu</span></dd>
+        <dt class="en">References</dt><dt class="tr">Referans</dt><dd><span class="en">human-verified</span><span class="tr">insan kontrollü</span></dd>
+        <dt class="en">License</dt><dt class="tr">Lisans</dt><dd><span class="en">CC BY 4.0 · MIT (code)</span><span class="tr">CC BY 4.0 · MIT (kod)</span></dd>
+      </dl>
+      <div class="best">
+        <strong id="best-wer">9.44%</strong>
+        <p class="en">Best overall WER so far (Soniox stt-async-v6). On the challenging subset the best is 17.81%. <a href="#evaluate">Where does your model land?</a></p>
+        <p class="tr">Şimdiye kadarki en düşük genel WER (Soniox stt-async-v6). Zorlu alt kümede en iyi sonuç %17,81. <a href="#evaluate">Sizin modeliniz nerede?</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+<div class="wrap strip" aria-label="Key numbers">
+  <div><strong class="en">1,759</strong><strong class="tr">1.759</strong><span class="en">customer segments</span><span class="tr">müşteri segmenti</span></div>
+  <div><strong>104</strong><span class="en">telephone calls</span><span class="tr">telefon görüşmesi</span></div>
+  <div><strong class="en">2.45 h</strong><strong class="tr">2,45 sa</strong><span class="en">of audio</span><span class="tr">ses</span></div>
+  <div><strong class="en">21.4k</strong><strong class="tr">21,4 bin</strong><span class="en">reference words</span><span class="tr">referans kelime</span></div>
+  <div><strong>8</strong><span class="en">service scenarios</span><span class="tr">hizmet senaryosu</span></div>
+  <div><strong>8</strong><span class="en">ASR systems scored</span><span class="tr">ölçülen ASR sistemi</span></div>
+</div>
+
+<!-- SAMPLES -->
+<section class="section" id="samples">
+  <div class="wrap">
+    <div class="shead">
+      <div class="snum"><b>01</b> / <span class="en">Samples</span><span class="tr">Örnekler</span></div>
+      <div>
+        <h2 class="en">Listen to the audio, then see what each system heard</h2>
+        <h2 class="tr">Kaydı dinleyin, her sistemin ne duyduğuna bakın</h2>
+        <p class="en">Five segments from the test set with the transcripts of all eight systems. Errors are marked on normalized text, aligned word by word against the reference, exactly as they are counted in WER.</p>
+        <p class="tr">Test setinden beş segment ve sekiz sistemin transkriptleri. Hatalar, normalize edilmiş metin üzerinde referansla kelime kelime hizalanarak işaretlendi; WER hesabında sayıldıkları gibi.</p>
+      </div>
+    </div>
+    <div class="samples">
+      <div class="stabs" role="tablist" id="stabs" aria-label="Samples"></div>
+      <div class="card">
+        <div class="card-b" id="spanel">
+          <div class="player">
+            <button class="play" id="play" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+            <div class="wave" id="wave" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+            <div class="ptime" id="ptime">0.0 / 0.0 s</div>
+          </div>
+          <audio id="audio" preload="none"></audio>
+          <div class="chips" id="schips"></div>
+          <p class="notice" id="snotice"></p>
+          <div class="ref"><label><span class="en">Reference (human-verified)</span><span class="tr">Referans (insan kontrollü)</span></label><p id="sref"></p></div>
+          <div class="hyps-h">
+            <span><span class="en">System outputs · segment WER</span><span class="tr">Sistem çıktıları · segment WER</span></span>
+            <div class="seg" role="group" id="hview"><button data-v="align" aria-pressed="true"><span class="en">Aligned errors</span><span class="tr">Hizalı hatalar</span></button><button data-v="raw" aria-pressed="false"><span class="en">Raw output</span><span class="tr">Ham çıktı</span></button></div>
+          </div>
+          <div class="legend" id="hlegend" style="margin-bottom:6px">
+            <span><i class="lg-s"></i><span class="en">substitution (hover for reference word)</span><span class="tr">değiştirme (referans kelime için üzerine gelin)</span></span>
+            <span><i class="lg-d"></i><span class="en">deletion</span><span class="tr">silme</span></span>
+            <span><i class="lg-i"></i><span class="en">insertion</span><span class="tr">ekleme</span></span>
+          </div>
+          <div id="hyps"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><span class="en">All names, numbers and addresses in the dataset come from fictional role cards. Segment WER can exceed 100% when a system inserts words that were never said.</span><span class="tr">Veri setindeki tüm isim, numara ve adresler kurgusal rol kartlarından gelir. Sistem söylenmemiş kelimeler eklediğinde segment WER %100'ü aşabilir.</span> <a href="https://huggingface.co/datasets/ThinkVoiceAI/ThinkVoice-Santral/viewer/default/test" target="_blank" rel="noopener"><span class="en">Browse all segments on Hugging Face</span><span class="tr">Tüm segmentlere Hugging Face'te göz atın</span> →</a></p>
+  </div>
+</section>
+
+<!-- DATASET -->
+<section class="section alt" id="dataset">
+  <div class="wrap">
+    <div class="shead">
+      <div class="snum"><b>02</b> / <span class="en">Dataset</span><span class="tr">Veri seti</span></div>
+      <div>
+        <h2 class="en">Customer turns from real phone calls, not read speech</h2>
+        <h2 class="tr">Okunmuş cümleler değil, gerçek telefon görüşmelerinden müşteri konuşmaları</h2>
+        <p class="en">Speakers followed role cards for eight service scenarios and called voice agents through a telephone exchange. Only the customer side is segmented and transcribed: that is the side your ASR has to understand.</p>
+        <p class="tr">Konuşmacılar sekiz hizmet senaryosu için rol kartlarını izleyerek sesli asistanları bir santral üzerinden aradı. Yalnızca müşteri tarafı segmentlere ayrıldı ve yazıya döküldü: ASR'ın anlaması gereken taraf bu.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div><h3 class="en">Narrowband telephone channel</h3><h3 class="tr">Dar bant telefon kanalı</h3><p class="en">8 kHz, 16-bit mono WAV straight from the line, with codec artifacts, varying handsets and room or street noise.</p><p class="tr">Hattan doğrudan gelen 8 kHz, 16-bit mono WAV; codec bozulmaları, farklı cihazlar, ortam ve sokak gürültüsü dahil.</p></div>
+      <div><h3 class="en">Two conditions</h3><h3 class="tr">İki koşul</h3><p class="en"><b>Standard:</b> ordinary service calls. <b>Challenging:</b> casual speech, background noise, spelled names and dictated email addresses.</p><p class="tr"><b>Standart:</b> olağan hizmet görüşmeleri. <b>Zorlu:</b> gündelik konuşma, arka plan gürültüsü, harf harf kodlanan isimler ve dikte edilen e-posta adresleri.</p></div>
+      <div><h3 class="en">Metadata for error analysis</h3><h3 class="tr">Hata analizi için metadata</h3><p class="en">Every segment carries domain, scenario, condition, call ID and content tags, so you can see where a model fails, not only how much.</p><p class="tr">Her segmentte alan, senaryo, koşul, görüşme kimliği ve içerik etiketleri var; modelin ne kadar değil, nerede hata yaptığını görebilirsiniz.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><div><h3 class="en">Segments per scenario</h3><h3 class="tr">Senaryo başına segment</h3></div>
+          <div class="legend"><span><i style="background:var(--std)"></i><span class="en">standard</span><span class="tr">standart</span></span><span><i style="background:var(--chal)"></i><span class="en">challenging</span><span class="tr">zorlu</span></span></div></div>
+        <div class="card-b" id="scen"></div>
+        <p class="note" style="padding:0 20px 18px;margin:0"><span class="en">The challenging condition covers banking only, so domain and condition are not fully independent.</span><span class="tr">Zorlu koşul yalnızca bankacılığı kapsar; bu nedenle alan ve koşul birbirinden tamamen bağımsız değildir.</span></p>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h3 class="en">Segment duration</h3><h3 class="tr">Segment süresi</h3><div class="hint en">Number of segments per 1 s bin</div><div class="hint tr">1 sn aralık başına segment sayısı</div></div></div>
+        <div class="card-b">
+          <div class="hist" id="hist"></div>
+          <div class="hist-x"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20+ s</span></div>
+          <div class="tags">
+            <div class="tag"><code>has_number</code><strong>484</strong><span class="en">numbers</span><span class="tr">sayı içerir</span></div>
+            <div class="tag"><code>has_spelling</code><strong>56</strong><span class="en">spelling</span><span class="tr">harf kodlama</span></div>
+            <div class="tag"><code>has_email</code><strong>38</strong><span class="en">email address</span><span class="tr">e-posta adresi</span></div>
+          </div>
+          <p class="note"><span class="en">Tags come from the reference transcripts and can overlap.</span><span class="tr">Etiketler referans transkriptlerden türetilmiştir ve örtüşebilir.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="shead">
+      <div class="snum"><b>03</b> / <span class="en">Results</span><span class="tr">Sonuçlar</span></div>
+      <div>
+        <h2 class="en">Eight systems, one protocol</h2>
+        <h2 class="tr">Sekiz sistem, tek protokol</h2>
+        <p class="en">Corpus-level WER and CER after Turkish text normalization. Every system gets the same 8 kHz files, language fixed to Turkish, no custom vocabulary and no prompts. Lower is better.</p>
+        <p class="tr">Türkçe metin normalizasyonundan sonra korpus düzeyinde WER ve CER. Her sistem aynı 8 kHz dosyaları alır; dil Türkçe'ye sabitlenir, özel kelime listesi ve prompt kullanılmaz. Düşük olan daha iyidir.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <div><h3 class="en">Overall error rate</h3><h3 class="tr">Genel hata oranı</h3><div class="hint" id="lb-hint"></div></div>
+        <div class="seg" role="group" id="lb-m"><button data-m="wer" aria-pressed="true">WER</button><button data-m="cer" aria-pressed="false">CER</button></div>
+      </div>
+      <div class="card-b"><div class="chart" id="lb"></div></div>
+    </div>
+
+    <div class="insights">
+      <div class="insight"><b class="en">2.7–4.6×</b><b class="tr">2,7–4,6×</b><p class="en">higher WER on challenging calls than on standard calls, for every system.</p><p class="tr">her sistemde zorlu görüşmelerde standart görüşmelere göre daha yüksek WER.</p></div>
+      <div class="insight"><b class="en">19.8–41.9%</b><b class="tr">%19,8–41,9</b><p class="en">WER range on <i>account info update</i>, the scenario with spelled names and dictated email addresses.</p><p class="tr"><i>bilgi güncelleme</i> senaryosundaki WER aralığı; harf harf isimler ve dikte edilen e-postalar bu senaryoda.</p></div>
+      <div class="insight"><b class="en">±2–4 pts</b><b class="tr">±2–4 puan</b><p class="en">typical width of the 95% confidence interval. Gaps of one or two points between neighbours are not conclusive.</p><p class="tr">%95 güven aralığının tipik genişliği. Yan yana sistemler arasındaki bir iki puanlık fark kesin değildir.</p></div>
+    </div>
+
+    <div class="cgrid">
+      <div class="card">
+        <div class="card-h"><div><h3 class="en">Standard vs. challenging</h3><h3 class="tr">Standart ve zorlu</h3><div class="hint en">WER (%) by recording condition</div><div class="hint tr">Kayıt koşuluna göre WER (%)</div></div>
+          <div class="legend"><span><i class="ld" style="background:var(--std)"></i><span class="en">standard</span><span class="tr">standart</span></span><span><i class="ld" style="background:var(--chal)"></i><span class="en">challenging</span><span class="tr">zorlu</span></span></div></div>
+        <div class="card-b"><div class="chart" id="db"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h3 class="en">What kind of errors?</h3><h3 class="tr">Ne tür hatalar?</h3><div class="hint en">Errors per 100 reference words; the bar length is the WER</div><div class="hint tr">100 referans kelime başına hata; çubuk uzunluğu WER'e eşittir</div></div>
+          <div class="legend"><span><i style="background:var(--std)"></i><span class="en">substitution</span><span class="tr">değiştirme</span></span><span><i style="background:var(--chal)"></i><span class="en">deletion</span><span class="tr">silme</span></span><span><i style="background:var(--ins)"></i><span class="en">insertion</span><span class="tr">ekleme</span></span></div></div>
+        <div class="card-b"><div class="chart" id="ec"></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-h">
+        <div><h3 class="en">Where systems break</h3><h3 class="tr">Sistemler nerede zorlanıyor</h3><div class="hint" id="hm-hint"></div></div>
+        <div class="seg" role="group" id="hm-m"><button data-m="scenario" aria-pressed="true"><span class="en">By scenario</span><span class="tr">Senaryoya göre</span></button><button data-m="tags" aria-pressed="false"><span class="en">By content</span><span class="tr">İçeriğe göre</span></button></div>
+      </div>
+      <div class="card-b">
+        <div class="hm-wrap"><table class="hm" id="hm"></table></div>
+        <div class="scale" style="margin-top:12px"><span>0</span><i id="hm-scale"></i><span>45+ % WER</span></div>
+      </div>
+    </div>
+
+    <details class="table">
+      <summary><span class="en">Full results table</span><span class="tr">Tüm sonuç tablosu</span></summary>
+      <div class="tbl"><table id="full"></table></div>
+    </details>
+    <p class="note"><span class="en">Confidence intervals: call-level bootstrap, 1,000 resamples. Source: paper Tables 6–8 and <code>results/tables/</code> in the repository. These are the published runs (December 2026); commercial APIs change over time.</span><span class="tr">Güven aralıkları: görüşme düzeyinde bootstrap, 1.000 yeniden örnekleme. Kaynak: makale Tablo 6–8 ve depodaki <code>results/tables/</code>. Bunlar yayınlanan koşulardır (Aralık 2026); ticari API'ler zamanla değişir.</span></p>
+  </div>
+</section>
+
+<!-- EVALUATE -->
+<section class="section alt" id="evaluate">
+  <div class="wrap">
+    <div class="shead">
+      <div class="snum"><b>04</b> / <span class="en">Evaluate</span><span class="tr">Ölçün</span></div>
+      <div>
+        <h2 class="en">Benchmark your own model</h2>
+        <h2 class="tr">Kendi modelinizi ölçün</h2>
+        <p class="en">Building Turkish ASR for contact centers, voice agents or telephony? Run your model on Santral and compare it with the published systems under the same rules. A local model, a fine-tuned Whisper or a commercial API all work.</p>
+        <p class="tr">Çağrı merkezi, sesli asistan ya da telefoni için Türkçe ASR mı geliştiriyorsunuz? Modelinizi Santral üzerinde çalıştırın ve yayınlanmış sistemlerle aynı kurallar altında karşılaştırın. Yerel bir model, ince ayarlı bir Whisper ya da ticari bir API olabilir.</p>
+      </div>
+    </div>
+    <div class="eval">
+      <div class="steps">
+        <div class="step"><div><h3 class="en">Get the code and data</h3><h3 class="tr">Kodu ve veriyi alın</h3><p class="en">The dataset downloads from the Hugging Face Hub on first run. Saved transcripts of all eight systems are in the repository, so <code>evaluate.py</code> reproduces the tables without API keys.</p><p class="tr">Veri seti ilk çalıştırmada Hugging Face Hub'dan iner. Sekiz sistemin transkriptleri depoda olduğundan <code>evaluate.py</code> tabloları API anahtarı olmadan yeniden üretir.</p></div></div>
+        <div class="step"><div><h3 class="en">Transcribe the test split</h3><h3 class="tr">Test bölümünü yazıya dökün</h3><p class="en">Add a provider file with a <code>transcribe(audio_path)</code> function, or skip the toolkit and write your own <code>hypotheses.jsonl</code>.</p><p class="tr"><code>transcribe(audio_path)</code> fonksiyonu olan bir provider dosyası ekleyin ya da araç setini atlayıp kendi <code>hypotheses.jsonl</code> dosyanızı yazın.</p></div></div>
+        <div class="step"><div><h3 class="en">Score and compare</h3><h3 class="tr">Puanlayın ve karşılaştırın</h3><p class="en">You get WER, CER, 95% CI and substitution / deletion / insertion counts, split by condition, domain, scenario and content tag.</p><p class="tr">Koşul, alan, senaryo ve içerik etiketine göre ayrılmış WER, CER, %95 güven aralığı ve değiştirme / silme / ekleme sayılarını alırsınız.</p></div></div>
+      </div>
+      <div class="term">
+        <div class="term-h">
+          <div class="seg" role="group" id="code-tabs">
+            <button data-c="repro" aria-pressed="true"><span class="en">Reproduce</span><span class="tr">Yeniden üret</span></button>
+            <button data-c="provider" aria-pressed="false"><span class="en">Add a model</span><span class="tr">Model ekle</span></button>
+            <button data-c="jsonl" aria-pressed="false"><span class="en">Own transcripts</span><span class="tr">Kendi çıktınız</span></button>
+            <button data-c="hf" aria-pressed="false">datasets</button>
+          </div>
+          <button class="copy" id="copy-code"><span class="en">Copy</span><span class="tr">Kopyala</span></button>
+        </div>
+        <pre id="code"></pre>
+        <p class="tn" id="code-note"></p>
+      </div>
+    </div>
+
+    <div class="proto">
+      <div class="card">
+        <div class="card-h"><h3 class="en">Evaluation protocol</h3><h3 class="tr">Değerlendirme protokolü</h3></div>
+        <div class="card-b">
+          <ul class="en">
+            <li>Each segment is transcribed on its own; language fixed to Turkish.</li>
+            <li>No custom vocabulary, keyword boosting, prompts or post-editing.</li>
+            <li>The 8 kHz WAV files are sent as they are. Models that need 16 kHz resample inside the provider.</li>
+            <li>All 1,759 segments are scored. A missing or empty output counts as deleting every reference word.</li>
+            <li>WER and CER are corpus-level: total edits divided by total reference words (characters).</li>
+          </ul>
+          <ul class="tr">
+            <li>Her segment ayrı ayrı yazıya dökülür; dil Türkçe'ye sabitlenir.</li>
+            <li>Özel kelime listesi, keyword boosting, prompt ya da sonradan düzeltme yok.</li>
+            <li>8 kHz WAV dosyaları olduğu gibi gönderilir. 16 kHz isteyen modeller provider içinde yeniden örnekler.</li>
+            <li>1.759 segmentin tamamı puanlanır. Eksik ya da boş çıktı, tüm referans kelimelerin silinmesi sayılır.</li>
+            <li>WER ve CER korpus düzeyindedir: toplam düzenleme sayısı / toplam referans kelime (karakter) sayısı.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h3 class="en">Turkish normalization</h3><h3 class="tr">Türkçe normalizasyon</h3><div class="hint en">Written and spoken forms are matched, so formatting is not counted as an error</div><div class="hint tr">Yazılı ve sözlü biçimler eşleştirilir; biçim farkı hata sayılmaz</div></div></div>
+        <div class="card-b" style="padding-top:8px">
+          <table class="norm">
+            <tr><td class="r">Telefonum sıfır beş yüz kırk iki üç yüz on sekiz yetmiş altı elli dokuz.</td><td class="h">Telefonum 0542 318 76 59</td><td>0</td></tr>
+            <tr><td class="r">Nur nokta kaya doksan bir et hotmail nokta com.</td><td class="h">nur.kaya91@hotmail.com</td><td>0</td></tr>
+            <tr><td class="r">B U L U T.</td><td class="h">Be u le u te.</td><td>0</td></tr>
+            <tr><td class="r">Dört bir yedi sıfır dokuz iki.</td><td class="h">417082</td><td>1</td></tr>
+            <tr><td class="r">o da yandı</td><td class="h">oda yandı</td><td>2</td></tr>
+          </table>
+          <p class="note" style="margin-top:8px"><span class="en">Reference · hypothesis · word errors. More cases in</span><span class="tr">Referans · hipotez · kelime hatası. Diğer örnekler:</span> <a href="https://github.com/ThinkVoiceAI/ThinkVoice-Santral/blob/main/santral/normalization.py" target="_blank" rel="noopener"><code>santral/normalization.py</code></a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <h3 class="en">Using Santral in your work?</h3><h3 class="tr">Santral'ı çalışmanızda mı kullanıyorsunuz?</h3>
+        <p class="en">Follow the steps above to test your model, and cite the paper when you report results on Santral.</p>
+        <p class="tr">Modelinizi yukarıdaki adımlarla test edin; Santral üzerindeki sonuçlarınızı yayınlarken makaleyi kaynak gösterin.</p>
+      </div>
+      <a class="btn" href="#paper"><svg class="icon arxiv"><use href="#i-ax"/></svg><span class="en">How to cite</span><span class="tr">Nasıl kaynak gösterilir</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PAPER -->
+<section class="section" id="paper">
+  <div class="wrap">
+    <div class="shead">
+      <div class="snum"><b>05</b> / <span class="en">Paper</span><span class="tr">Makale</span></div>
+      <div><h2 class="en">Cite Santral</h2><h2 class="tr">Santral'ı kaynak gösterin</h2></div>
+    </div>
+    <div class="paper">
+      <div>
+        <h3>ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Set</h3>
+        <p class="authors">Bilal Emir Uçar, Mert Sefa Yavuz, Nur Hazal Çufalcı, Büşra Hadımlıoğlu, Yavuz Kömeçoğlu</p>
+        <p class="authors" style="margin-top:2px">ThinkVoice · arXiv:2612.36347 · 2026</p>
+        <div class="actions">
+          <a class="btn" href="https://arxiv.org/abs/2612.36347" target="_blank" rel="noopener"><svg class="icon arxiv"><use href="#i-ax"/></svg>arXiv</a>
+          <a class="btn" href="https://arxiv.org/pdf/2612.36347" target="_blank" rel="noopener">PDF</a>
+          <a class="btn" href="https://huggingface.co/datasets/ThinkVoiceAI/ThinkVoice-Santral" target="_blank" rel="noopener"><svg class="icon"><use href="#i-hf"/></svg>Hugging Face</a>
+          <a class="btn" href="https://github.com/ThinkVoiceAI/ThinkVoice-Santral" target="_blank" rel="noopener"><svg class="icon"><use href="#i-gh"/></svg>GitHub</a>
+        </div>
+        <p class="lic"><span class="en">Dataset: CC BY 4.0 · Evaluation code: MIT</span><span class="tr">Veri seti: CC BY 4.0 · Değerlendirme kodu: MIT</span></p>
+      </div>
+      <div class="bib">
+        <header><span>BibTeX</span><button class="copy" id="copy-bib"><span class="en">Copy</span><span class="tr">Kopyala</span></button></header>
+<pre id="bib">@article{ucar2026santral,
+  title   = {ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Set},
+  author  = {U{\c{c}}ar, Bilal Emir and Yavuz, Mert Sefa and {\c{C}}ufalc{\i}, Nur Hazal and Hadimlio{\u{g}}lu, B{\"u}{\c{s}}ra and K{\"o}me{\c{c}}o{\u{g}}lu, Yavuz},
+  journal = {arXiv preprint arXiv:2612.36347},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.36347}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://thinkvoice.ai" target="_blank" rel="noopener"><img src="assets/thinkvoice-logo.svg" alt="ThinkVoice" width="151" height="30"></a>
+    <nav>
+      <a href="https://huggingface.co/datasets/ThinkVoiceAI/ThinkVoice-Santral" target="_blank" rel="noopener">Hugging Face</a>
+      <a href="https://github.com/ThinkVoiceAI/ThinkVoice-Santral" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://arxiv.org/abs/2612.36347" target="_blank" rel="noopener">arXiv</a>
+      <a href="https://thinkvoice.ai" target="_blank" rel="noopener">thinkvoice.ai</a>
+    </nav>
+    <span>© 2026 ThinkVoice</span>
+  </div>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
