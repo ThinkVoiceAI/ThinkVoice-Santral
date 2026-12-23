@@ -11,10 +11,14 @@ How it works
        spoken. Every rule is a small scanner over the string plus a function that produces the spoken form.
     2. Token stage: the spoken text is split into tokens; number words and digits are read with a small Turkish
        cardinal grammar and written as single digits, so numbers are compared digit by digit and the grouping
-       the speaker used does not matter ("kırk sekiz yirmi bir" equals "4821").
+       the speaker used does not matter ("kırk sekiz yirmi bir" equals "4821"). Digits after a scale word go on
+       with the same number, as number words do ("14 bin 800" equals "on dört bin sekiz yüz").
     3. Pair stage (normalize_pair): differences that are whitespace only, such as a compound written as one
        word or two, or a name spelled letter by letter against the same name written out, are resolved by
-       looking at the other side. This is the only step that is not applied to each side on its own.
+       looking at the other side. An ASCII capital I at the start of a word is resolved the same way: it is
+       read as İ ("Iki" = "İki") when that reading is on the other side and the dotless one is not, so words
+       that do start with I ("Işık", "Isparta") stay as they are. This is the only step that is not applied
+       to each side on its own.
 
 Public API
     normalize(text)                       -> canonical string for one side
@@ -38,6 +42,7 @@ _UNIT_NAMES = ("sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi"
 _DECADE_NAMES = ("on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan")
 _HUNDRED = "yüz"
 _MAGNITUDES = {"bin": 1_000, "milyon": 1_000_000, "milyar": 1_000_000_000}
+_MAGNITUDE_SIZES = frozenset(_MAGNITUDES.values())
 
 # word -> (kind, value); kinds: "zero", "unit", "decade", "hundred", "magnitude"
 _CARDINALS = {"sıfır": ("zero", 0), _HUNDRED: ("hundred", 100)}
@@ -213,7 +218,8 @@ class _CardinalReader:
     """Reads a run of number tokens (number words and digit strings) and returns the numbers in it.
 
     A number keeps growing while Turkish number grammar allows it ("iki yüz" + "on" + "beş"); a token that
-    cannot continue the current number starts a new one ("on" + "on" is two numbers).
+    cannot continue the current number starts a new one ("on" + "on" is two numbers). Digits after a scale
+    word continue the number ("14" + "bin" + "800"); other digit strings always start a new one.
     """
 
     def __init__(self):
@@ -233,6 +239,9 @@ class _CardinalReader:
 
     def feed(self, token):
         if token.isdigit():
+            if self._last in _MAGNITUDE_SIZES and token.isdecimal() and token[0] != "0" and len(token) <= 3:
+                self._open_part, self._last = int(token), 1   # "14 bin 800" goes on like "on dört bin sekiz yüz"
+                return
             self._finish()
             if token[0] == "0" or len(token) > 3 or not token.isdecimal():
                 self.numbers.append(token)                # codes and long numbers are kept as written
@@ -822,10 +831,35 @@ def _merge_compounds(tokens, other_words):
     return out
 
 
+# A word written with an ASCII capital I followed by lower case: "Iki", "Instagram'dan", but also "Işık", "Isparta".
+_CAPITAL_I_WORD = re.compile(r"(?<![\w'’])I[a-zçğıöşüâîû]\w*(?:['’]\w+)?")
+
+
+def _dot_capital_i(text, other_tokens):
+    """"Iki" against "iki": an ASCII capital I at the start of a word is the dotted İ when the dotted reading is
+    on the other side and the dotless one is not. Both readings exist in Turkish ("İki", "İnstagram" but "Işık",
+    "Isparta"), so only a capital I is ambiguous; a lower-case "ıki" is a real error and stays one."""
+    def resolve(match):
+        word = match.group()
+        dotless, dotted = normalize(word).split(), normalize("İ" + word[1:]).split()
+        if (dotless and dotted and dotted != dotless
+                and other_tokens.issuperset(dotted) and not other_tokens.issuperset(dotless)):
+            return "İ" + word[1:]
+        return word
+    return _CAPITAL_I_WORD.sub(resolve, text)
+
+
 def normalize_pair(reference, hypothesis, join=True):
-    """Normalize both sides; with join=True also resolve whitespace-only differences against the other side."""
+    """Normalize both sides; with join=True also resolve whitespace-only differences and word-initial ASCII
+    capital I against the other side."""
+    reference, hypothesis = (unicodedata.normalize("NFC", "" if t is None else str(t)) for t in (reference, hypothesis))
     ref, hyp = normalize(reference).split(), normalize(hypothesis).split()
     if join:
+        dotted_ref, dotted_hyp = _dot_capital_i(reference, set(hyp)), _dot_capital_i(hypothesis, set(ref))
+        if dotted_ref != reference:
+            ref = normalize(dotted_ref).split()
+        if dotted_hyp != hypothesis:
+            hyp = normalize(dotted_hyp).split()
         ref_spellings, hyp_spellings = _spellings(ref), _spellings(hyp)
         hyp, ref = (_collapse_spellings(hyp, set(ref), ref_spellings),
                     _collapse_spellings(ref, set(hyp), hyp_spellings))
@@ -914,12 +948,20 @@ EXAMPLES = [
     ("bi dakika bakıyorum", "bir dakika bakıyorum", 0),
     ("Hepsi burada sitesinden aldım", "hepsiburada sitesinden aldım", 0),
     ("Üç buçuk kilometre uzakta", "3 buçuk km uzakta", 0),
+    ("İki yüz kırk bir", "Iki yüz kırk bir", 0),
+    ("İnstagram'dan aldım", "Instagram'dan aldım", 0),
+    ("ılık su", "Ilık su", 0),
+    ("Isparta'dan geldim", "Isparta'dan geldim", 0),
+    ("on dört bin sekiz yüz", "14 bin 800", 0),
+    ("iki bin sekiz yüz kırk yedi", "2 bin 847", 0),
+    ("on dört sekiz yüz", "14 800", 0),
     # recognition errors are still counted
     ("İki paket geldi.", "Üç paket geldi.", 1),
     ("Dün akşam aradım.", "Dün aradım.", 1),
     ("Kargo bugün geldi.", "Kargo bugün geç geldi.", 1),
     ("Dört bir yedi sıfır dokuz iki.", "417082", 1),
     ("faturayı ödedim", "fatura ödedim", 1),
+    ("iki tane", "ıki tane", 1),                     # a lower-case dotless i is a real error
     ("o da yandı", "oda yandı", 2),
 ]
 

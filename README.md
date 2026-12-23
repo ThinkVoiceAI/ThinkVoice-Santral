@@ -20,13 +20,13 @@ condition, domain, scenario and content tag are in `results/tables/`.
 
 | Provider | Model | WER | CER | WER standard | WER challenging |
 |---|---|---|---|---|---|
-| Soniox | stt-async-v6 | 9.44 | 4.80 | 6.43 | 17.81 |
-| Deepgram | nova-3 | 10.77 | 6.05 | 5.51 | 25.39 |
-| Google | gemini-transcribe-1 | 11.91 | 7.55 | 6.88 | 25.90 |
-| ElevenLabs | scribe_v3 | 12.35 | 6.77 | 7.47 | 25.94 |
-| OpenAI | gpt-transcribe | 13.73 | 7.91 | 8.10 | 29.37 |
-| AssemblyAI | assemblyai-stt-3-7 | 14.39 | 7.05 | 9.54 | 27.88 |
-| Speechmatics | enhanced | 15.42 | 8.98 | 10.68 | 28.60 |
+| Soniox | stt-async-v6 | 9.44 | 4.80 | 6.42 | 17.81 |
+| Deepgram | nova-3 | 10.68 | 6.02 | 5.41 | 25.34 |
+| Google | gemini-transcribe-1 | 11.90 | 7.55 | 6.87 | 25.90 |
+| ElevenLabs | scribe_v3 | 12.34 | 6.77 | 7.45 | 25.94 |
+| OpenAI | gpt-transcribe | 13.73 | 7.91 | 8.09 | 29.37 |
+| AssemblyAI | assemblyai-stt-3-7 | 14.39 | 7.05 | 9.53 | 27.88 |
+| Speechmatics | enhanced | 15.32 | 8.95 | 10.60 | 28.44 |
 | OpenAI (open source) | whisper-large-v3 | 18.89 | 10.95 | 12.20 | 37.48 |
 
 ## Repository layout
