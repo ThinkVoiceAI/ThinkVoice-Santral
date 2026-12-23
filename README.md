@@ -71,9 +71,10 @@ If you use the dataset or this code in academic work, please cite:
 ```bibtex
 @article{ucar2026santral,
   title   = {ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Set},
-  author  = {U{\c{c}}ar, Bilal Emir and Yavuz, Mert Sefa and {\c{C}}ufalcu, Nur Hazal and Hadimlio{\u{g}}lu, B{\"u}{\c{s}}ra and K{\"o}me{\c{c}}o{\u{g}}lu, Yavuz},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+  author  = {U{\c{c}}ar, Bilal Emir and Yavuz, Mert Sefa and {\c{C}}ufalc{\i}, Nur Hazal and Hadimlio{\u{g}}lu, B{\"u}{\c{s}}ra and K{\"o}me{\c{c}}o{\u{g}}lu, Yavuz},
+  journal = {arXiv preprint arXiv:2612.36347},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.36347}
 }
 ```
 
